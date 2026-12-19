@@ -1,0 +1,33 @@
+# --- Model & Binary Files ---
+# Ignore serialized models (including .mkl, .pkl, .h5, etc.)
+*.mkl
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+models/
+
+# --- Jupyter Notebook ---
+# Ignore autosave checkpoints (keeps the main .ipynb file tracked)
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# --- Python Cache & Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+.conda/
+tempCodeRunnerFile.py
+
+# --- IDE & OS Files ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
