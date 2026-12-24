@@ -1,4 +1,3 @@
-import os
 import joblib
 import pandas as pd
 
@@ -28,7 +27,8 @@ def build_pipeline(num_attribs, cat_attribs):
     ])
     return full_pipeline
 
-if not os.path.exists(MODEL_FILE):
+choice = input("Choose an option:\n1. Train model\n2. Test model\nEnter option number: ")
+if choice == "1":
     # 1. Load Data
     housing = pd.read_csv("data.csv")
 
@@ -62,13 +62,12 @@ if not os.path.exists(MODEL_FILE):
     joblib.dump(pipeline, PIPELINE_FILE)
     print("Model is trained, congrats")
 
-else:
+elif choice == "2":
     # Inference
     model = joblib.load(MODEL_FILE)
     pipeline = joblib.load(PIPELINE_FILE)
 
     input_data = pd.read_csv("test.csv")
-    print(input_data.head())
     transformed_input = pipeline.transform(input_data)
     predictions = model.predict(transformed_input)
     input_data["Predicted_Price"] = predictions
@@ -76,3 +75,6 @@ else:
 
     input_data.to_csv("output.csv", index = False)
     print("Inference complete. Results saved to output.csv")
+    
+else:
+    print("Invalid Option!")
